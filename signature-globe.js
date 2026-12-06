@@ -5,8 +5,8 @@
   const canvas = sphere?.querySelector('canvas');
   if (!hero || !sphere || !canvas) return;
 
-  // Render the map on the GPU at screen resolution, rather than enlarging
-  // a 260px CPU bitmap. The photographed glow remains the ONLY outer rim.
+  // Transparent animated holographic geometry over a clean inner plate.
+  // The approved original portrait and external halo are pixel preserved.
   const gl = canvas.getContext('webgl', { alpha: true, antialias: true, premultipliedAlpha: false,
     depth: false, stencil: false, preserveDrawingBuffer: false });
   if (!gl) { sphere.dataset.globeError='webgl-context-unavailable'; sphere.hidden = true; return; }
@@ -19,20 +19,29 @@
     void main(){
       vec2 q=(uv-0.5)*2.0;
       float r2=dot(q,q);
-      if (r2>=1.0) discard;
+      if(r2>=1.0)discard;
       float z=sqrt(max(0.0,1.0-r2));
       float lon=atan(q.x,z)+longitude;
       float lat=asin(clamp(q.y,-1.0,1.0));
       vec2 texcoord=vec2(fract(0.5+lon/6.28318530718),0.5+lat/3.14159265359);
-      vec3 color=texture2D(earth,texcoord).rgb;
-      float light=clamp(0.82+0.20*z+0.04*q.x,0.0,1.1);
-      float gold=smoothstep(0.09,0.38,color.r-color.b);
-      color=color*light+gold*vec3(0.09,0.055,0.005);
-      // Hide the photo/textured transition inside the existing halo,
-      // without painting a second blue outline or hard CSS border.
-      float radius=sqrt(r2);
-      float alpha=1.0-smoothstep(0.94,0.982,radius);
-      gl_FragColor=vec4(color,alpha);
+      vec3 tex=texture2D(earth,texcoord).rgb;
+      // Source world map contains teal land, gold coastlines and dark ocean.
+      // Draw only the moving luminous geometry: no opaque circular disc.
+      float land=smoothstep(-0.027,0.024,tex.g-tex.b);
+      float coastline=smoothstep(0.12,0.31,tex.r-tex.b);
+      float dots=pow(max(0.0,sin(lon*80.0)*sin(lat*80.0)),13.0);
+      float gridLon=1.0-smoothstep(0.011,0.042,abs(sin(lon*9.0)));
+      float gridLat=1.0-smoothstep(0.011,0.042,abs(sin(lat*9.0)));
+      float grid=max(gridLon,gridLat)*(1.0-0.63*land);
+      float light=0.56+0.44*z;
+      vec3 cyan=vec3(0.01,0.68,0.87);
+      vec3 gold=vec3(1.0,0.69,0.27);
+      vec3 color=cyan*grid*0.68+gold*coastline*1.1 + vec3(0.03,0.36,0.43)*land*0.53;
+      color+=gold*dots*land*0.16;
+      float alpha=max(grid*0.43,max(coastline*0.92,land*0.52));
+      // No second luminous ring: keep only the original photographic halo.
+      alpha*=1.0-smoothstep(0.89,0.991,sqrt(r2));
+      gl_FragColor=vec4(color*light,alpha);
     }`;
   function compile(kind, code) {
     const sh=gl.createShader(kind);
@@ -74,6 +83,23 @@
   let angle= -Math.PI / 2;
   let lastFrame=-Infinity;
   let textureReady=false;
+  const art=hero.querySelector('.hero-art');
+  sphere.style.opacity='0';
+  let activated=false;
+  const cleanPlate=new Image();
+  cleanPlate.decoding='async';
+  cleanPlate.src='/assets/signature-hero-clean.webp';
+  function activate(){
+    if(activated||!textureReady||!cleanPlate.complete||!cleanPlate.naturalWidth||!art)return;
+    activated=true;
+    render();
+    art.style.backgroundImage='url("/assets/signature-hero-clean.webp")';
+    sphere.style.opacity='1';
+    sphere.dataset.plate='clean';
+    start();
+  }
+  cleanPlate.onload=activate;
+  cleanPlate.onerror=()=>{sphere.dataset.globeError='clean-plate-load-failed';sphere.hidden=true;};
   function place(){
     const w=hero.clientWidth,h=hero.clientHeight;
     const mobile=window.matchMedia('(max-width:820px)').matches;
@@ -81,7 +107,7 @@
     const dx=mobile ? 0 : w-1672*scale;
     const dy=mobile ? 0 : (h-941*scale)/2;
     // Slightly inset the generated sphere to preserve the photographic rim.
-    const diameter=478*scale;
+    const diameter=505*scale;
     sphere.style.width=`${diameter}px`;
     sphere.style.height=`${diameter}px`;
     sphere.style.left=`${dx+1440*scale-diameter/2}px`;
@@ -126,7 +152,7 @@
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
     gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image);
     textureReady=true;
-    place();start();
+    place();activate();
   };
   image.onerror=()=>{sphere.dataset.globeError='texture-load-failed';sphere.hidden=true;};
   image.src='/assets/globe-earth-texture.webp';
