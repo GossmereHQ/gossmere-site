@@ -18,16 +18,16 @@
   .hero { display:block; min-height:0; }
   .hero-art {
     inset: 0 0 auto;
-    height: clamp(190px, 56.3vw, 430px);
-    background-size: 100% auto;
-    background-position: top center;
+    height: clamp(300px, 88vw, 400px);
+    background-size: auto 100%;
+    background-position: right top;
   }
   .hero-shade {
-    background: linear-gradient(180deg, rgba(2, 16, 22, .06) 0%, rgba(2, 16, 22, .03) 24%, #03121a 45%, #03121a 100%);
+    background: linear-gradient(180deg, transparent 0%, transparent 36%, rgba(3,18,26,.1) 43%, #03121a 55%, #03121a 100%);
   }
   .hero-inner {
     position: relative;
-    padding: clamp(216px, 60vw, 345px) clamp(1.15rem, 5vw, 1.8rem) 2.6rem;
+    padding: calc(clamp(300px, 88vw, 400px) + 20px) clamp(1.15rem, 5vw, 1.8rem) 2.6rem;
   }
   .hero h1 { font-size:clamp(2rem,7.8vw,3rem); line-height:1.07; letter-spacing:-.035em; margin:1.1rem 0; }
   .hero h1 br { display:none; }
