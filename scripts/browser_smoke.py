@@ -115,6 +115,15 @@ def run():
                             page.wait_for_timeout(250)
                             b = float(globe.get_attribute("data-angle"))
                             assert 0 < (b-a) % (2*3.141592653589793) < 0.1
+                            # Advance the actual browser animation clock across the wrap.
+                            page.clock.install()
+                            page.clock.run_for(100)
+                            phase = float(globe.get_attribute("data-angle"))
+                            milliseconds = int(((2*3.141592653589793-phase)/0.000035)) + 150
+                            page.clock.run_for(milliseconds)
+                            wrapped = float(globe.get_attribute("data-angle"))
+                            assert 0 <= wrapped < 0.1, f"360 wrap phase {wrapped}"
+                            assert globe.is_visible()
                             rect = globe.bounding_box()
                             assert rect and abs(rect["width"]-rect["height"]) < 1
                             assert rect["width"] > 50
