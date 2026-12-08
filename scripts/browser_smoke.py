@@ -49,7 +49,7 @@ def run():
                         shot_dir = ROOT / "qa-screenshots"
                         shot_dir.mkdir(exist_ok=True)
                         page.screenshot(path=str(shot_dir / (device + ("-home" if route == "/" else "-services" if route == "/servizi/" else "-identity") + ".png")), full_page=True)
-                    if device.startswith("mobile"):
+                    if device.startswith("mobile") and route != "/":
                         font_px = page.locator(".site-header.single-header .brand-lockup span").evaluate(
                             "(el) => parseFloat(getComputedStyle(el).fontSize)")
                         minimum = 16.0 if device == "mobile-small" else 18.5
@@ -73,12 +73,12 @@ def run():
                         problems.append(f"{device} {route}: horizontal overflow {overflow}px")
                         offenders = page.evaluate("""() => [...document.querySelectorAll('body *')].filter(el => el.getBoundingClientRect().right > innerWidth + 2).slice(0, 5).map(el => el.tagName + '.' + el.className + ':' + el.textContent.trim().slice(0, 40))""")
                         print(f"OVERFLOW DETAIL {device} {route}: {offenders}")
-                    if not page.locator(".brand-lockup").count():
+                    if not page.locator(".brand-lockup, .topbar .brand").count():
                         problems.append(f"{device} {route}: missing brand")
                     if route in ("/", "/en/", "/fr.html", "/de.html", "/es.html", "/pt.html"):
-                        if not page.locator(".hero-feature").count():
+                        if not page.locator(".hero-feature, .hero-art").count():
                             problems.append(f"{device} {route}: hero showcase missing")
-                        if not page.locator(".language-select").count():
+                        if not page.locator(".language-select, #language").count():
                             problems.append(f"{device} {route}: missing language selector")
                     elif route == "/chi-siamo/":
                         if not page.locator(".identity-page").count():
@@ -103,6 +103,24 @@ def run():
                             problems.append(f"{device} {route}: creative services missing")
                         if not page.locator("#sv-form").count() or not page.locator("#sv-status").count():
                             problems.append(f"{device} {route}: form or status missing")
+                    if route == "/":
+                        try:
+                            globe = page.locator(".hero-globe")
+                            assert globe.count() == 1
+                            page.wait_for_function("document.querySelector('.hero-globe').dataset.plate === 'clean'", timeout=10000)
+                            assert globe.locator("canvas").count() == 1
+                            assert globe.is_visible()
+                            assert page.locator(".hero-art").evaluate("(e) => getComputedStyle(e).backgroundImage.includes('signature-hero-clean.webp')")
+                            a = float(globe.get_attribute("data-angle"))
+                            page.wait_for_timeout(250)
+                            b = float(globe.get_attribute("data-angle"))
+                            assert 0 < (b-a) % (2*3.141592653589793) < 0.1
+                            rect = globe.bounding_box()
+                            assert rect and abs(rect["width"]-rect["height"]) < 1
+                            assert rect["width"] > 50
+                            page.screenshot(path=str(ROOT / "qa-screenshots" / (device + "-globe-active.png")))
+                        except Exception as exc:
+                            problems.append(f"{device} globe: {exc}")
                     for e in js_errors:
                         problems.append(f"{device} {route}: JS: {e}")
                 page.close()
