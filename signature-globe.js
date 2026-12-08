@@ -81,7 +81,8 @@
   let animationId=0;
   let lastTime=null;
   const TAU=2*Math.PI;
-  let angle= -Math.PI / 2;
+  const angularSpeed=0.000035;
+  let angle= 1.5*Math.PI;
   
   let textureReady=false;
   const art=hero.querySelector('.hero-art');
@@ -127,12 +128,13 @@
     gl.uniform1f(rotationUniform,angle);
     gl.drawArrays(gl.TRIANGLES,0,6);
     sphere.dataset.rendered='true';
+    sphere.dataset.angle=String(angle);
   }
   // Adaptive GPU cadence: up to 60fps desktop, ~30fps on mobile.
   // Browser screenshot comparisons verify real output without preserving the GPU buffer.
   function frame(t){
     if(motion.matches){ render();return; }
-    if(lastTime!==null) angle=((angle+Math.min(t-lastTime,100)*0.000035)%TAU+TAU)%TAU;
+    if(lastTime!==null) angle=((angle+Math.min(t-lastTime,100)*angularSpeed)%TAU+TAU)%TAU;
     lastTime=t;
     render();
     animationId=requestAnimationFrame(frame);
