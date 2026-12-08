@@ -121,8 +121,21 @@ def run():
                             phase = float(globe.get_attribute("data-angle"))
                             milliseconds = int(((2*3.141592653589793-phase)/0.000035)) + 150
                             page.clock.run_for(milliseconds)
-                            wrapped = float(globe.get_attribute("data-angle"))
-                            assert 0 <= wrapped < 0.1, f"360 wrap phase {wrapped}"
+                            previous = float(globe.get_attribute("data-angle"))
+                            wrapped = previous
+                            # Observe actual phase crossing with bounded simulated time.
+                            crossed = previous < 0.1
+                            for _ in range(40):
+                                if crossed:
+                                    break
+                                page.clock.run_for(100)
+                                wrapped = float(globe.get_attribute("data-angle"))
+                                assert 0 <= wrapped < 2*3.141592653589793
+                                delta = (wrapped-previous) % (2*3.141592653589793)
+                                assert 0 <= delta <= 0.0045, f"phase discontinuity {delta}"
+                                crossed = wrapped < previous
+                                previous = wrapped
+                            assert crossed and 0 <= wrapped < 0.1, f"360 wrap phase {wrapped}"
                             assert globe.is_visible()
                             rect = globe.bounding_box()
                             assert rect and abs(rect["width"]-rect["height"]) < 1
