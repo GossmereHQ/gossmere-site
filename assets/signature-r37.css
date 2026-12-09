@@ -1,0 +1,5 @@
+html.sig-sitewide .sig-globe canvas {position:absolute;inset:0;width:100%;height:100%;visibility:hidden;display:block;}
+html.sig-sitewide .sig-globe.r37-active canvas {visibility:visible;}
+html.sig-sitewide .sig-globe.r37-active img {visibility:hidden;}
+html.sig-sitewide .sig-globe.r37-active::after {content:"";position:absolute;inset:3.63%;border-radius:50%;pointer-events:none;border:1.5px solid #92efff;box-shadow:0 0 3px #aaf8ff,0 0 9px #00cfff,0 0 19px #007b9e88,inset 0 0 5px #24dfff,inset 0 0 14px #007fa955;}
+@media (max-width:820px),(prefers-reduced-motion:reduce) {html.sig-sitewide .sig-globe canvas {visibility:hidden!important;}html.sig-sitewide .sig-globe img {visibility:visible!important;}html.sig-sitewide .sig-globe.r37-active::after {display:none;}}

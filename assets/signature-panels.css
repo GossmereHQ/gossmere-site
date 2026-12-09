@@ -1,0 +1,15 @@
+/* V2.5: homepage editorial panels only. Never targets hero or globe. */
+.editorial-panels .panel { isolation:isolate; }
+.editorial-panels .panel-one { --panel-glow: 0,163,232; }
+.editorial-panels .panel-two { --panel-glow: 0,217,235; }
+.editorial-panels .panel-three { --panel-glow: 125,219,241; }
+.editorial-panels .panel::after {
+ content:""; position:absolute; inset:0; pointer-events:none; z-index:0;
+ background:radial-gradient(ellipse at 75% 15%,rgba(var(--panel-glow),.30),transparent 72%);
+ box-shadow:inset 0 1px 0 rgba(var(--panel-glow),.52),inset 0 0 32px rgba(var(--panel-glow),.12);
+ transition:opacity .28s ease; opacity:.82;
+}
+.editorial-panels .panel > * {position:relative;z-index:1;}
+.editorial-panels .panel:focus-within::after {opacity:1;}
+@media (hover:hover) {.editorial-panels .panel:hover::after {opacity:1;}}
+@media (prefers-reduced-motion:reduce) {.editorial-panels .panel::after {transition:none;}}
