@@ -79,12 +79,14 @@
 
   const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
   let animationId=0;
-  let startTime=null;
-  let angle= -Math.PI / 2;
-  let lastFrame=-Infinity;
+  let lastTime=null;
+  const TAU=2*Math.PI;
+  const angularSpeed=0.000035;
+  let angle= 1.5*Math.PI;
+  
   let textureReady=false;
   const art=hero.querySelector('.hero-art');
-  sphere.style.opacity='0';
+  sphere.style.visibility='hidden';
   let activated=false;
   const cleanPlate=new Image();
   cleanPlate.decoding='async';
@@ -94,7 +96,7 @@
     activated=true;
     render();
     art.style.backgroundImage='url("/assets/signature-hero-clean.webp")';
-    sphere.style.opacity='1';
+    sphere.style.visibility='visible';
     sphere.dataset.plate='clean';
     start();
   }
@@ -103,8 +105,8 @@
   function place(){
     const w=hero.clientWidth,h=hero.clientHeight;
     const mobile=window.matchMedia('(max-width:820px)').matches;
-    const scale=mobile ? w/1672 : Math.max(w/1672,h/941);
-    const dx=mobile ? 0 : w-1672*scale;
+    const scale=mobile ? art.clientHeight/941 : Math.max(w/1672,h/941);
+    const dx=w-1672*scale;
     const dy=mobile ? 0 : (h-941*scale)/2;
     // Slightly inset the generated sphere to preserve the photographic rim.
     const diameter=505*scale;
@@ -118,7 +120,7 @@
       canvas.width=backing;canvas.height=backing;
     }
     gl.viewport(0,0,canvas.width,canvas.height);
-    if(textureReady) render();
+    if(activated) render();
   }
   function render(){
     gl.clearColor(0,0,0,0);
@@ -126,23 +128,22 @@
     gl.uniform1f(rotationUniform,angle);
     gl.drawArrays(gl.TRIANGLES,0,6);
     sphere.dataset.rendered='true';
+    sphere.dataset.angle=String(angle);
   }
   // Adaptive GPU cadence: up to 60fps desktop, ~30fps on mobile.
   // Browser screenshot comparisons verify real output without preserving the GPU buffer.
   function frame(t){
     if(motion.matches){ render();return; }
-    if(startTime===null)startTime=t;
-    const frameInterval=window.innerWidth<=820 ? 30 : 16;
-    if(t-lastFrame>=frameInterval){
-      angle=-Math.PI/2 + (t-startTime)*0.000035;
-      render();lastFrame=t;
-    }
+    if(lastTime!==null) angle=((angle+Math.min(t-lastTime,100)*angularSpeed)%TAU+TAU)%TAU;
+    lastTime=t;
+    render();
     animationId=requestAnimationFrame(frame);
   }
   function start(){
     cancelAnimationFrame(animationId);
-    if(!textureReady)return;
-    if(motion.matches){angle=-Math.PI/2;render();return;}
+    lastTime=null;
+    if(!activated)return;
+    if(motion.matches){render();return;}
     animationId=requestAnimationFrame(frame);
   }
   const image=new Image();
@@ -162,5 +163,6 @@
     if(document.hidden)cancelAnimationFrame(animationId);
     else start();
   });
+  canvas.addEventListener('webglcontextlost',event=>{event.preventDefault();cancelAnimationFrame(animationId);sphere.style.visibility='hidden';art.style.backgroundImage='';sphere.dataset.globeError='context-lost';});
   place();
 })();
