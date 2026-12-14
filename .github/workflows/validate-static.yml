@@ -2,7 +2,7 @@ name: Validate static site
 
 on:
   push:
-    branches: [main]
+    branches: [main, restyle/signature-home-only-20261214]
   pull_request:
     branches: [main]
 
