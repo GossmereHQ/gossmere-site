@@ -2,7 +2,7 @@ name: Validate static site
 
 on:
   push:
-    branches: [main]
+    branches: [main, restyle/signature-home-only-20261214]
   pull_request:
     branches: [main]
 
@@ -61,6 +61,10 @@ jobs:
       - name: Validate multilingual SEO and contact sources
         shell: bash
         run: python3 scripts/check_site_release.py
+
+      - name: Verify visuals, portfolio and globe scope
+        shell: bash
+        run: python3 scripts/check_signature_scope.py
 
       - name: Install browser QA prerequisites
         shell: bash
