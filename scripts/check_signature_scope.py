@@ -48,6 +48,7 @@ for path in ROOT.rglob("*.html"):
     if name in ARTICLES and d.images.count("/assets/visuals/"+ARTICLES[name]+".svg")!=1:
         errors.append(f"{name}: article graphic missing")
     if name=="chi-siamo/index.html" and "v5-identity-art" not in s:errors.append("identity art missing")
+    if name=="servizi/index.html" and "24 concept dimostrativi" in s:errors.append("outdated service portfolio count")
     if name=="portfolio/index.html" and d.cards!=25:errors.append(f"portfolio cards {d.cards} != 25")
     if name=="approfondimenti/index.html":
         for visual in ("web","data","security","search"):
