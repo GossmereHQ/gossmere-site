@@ -231,3 +231,117 @@ html.sig-sitewide .sv-top .section-label {
     min-width: 0;
   }
 }
+
+
+/* Signature V4 thematic composition */
+html[data-signature-theme] {
+  --v4-gold: #bda578;
+  --v4-line: rgba(99,213,231,.18);
+}
+html[data-signature-theme] .sv-top {
+  position: relative;
+  isolation: isolate;
+  border-bottom: 1px solid var(--v4-line);
+  padding-block: clamp(2.5rem,6vw,6rem);
+}
+html[data-signature-theme] .sv-top h1 {
+  position: relative;
+  text-wrap: balance;
+}
+html[data-signature-theme] .sv-top .section-label {
+  color: var(--v4-gold);
+  letter-spacing: .19em;
+}
+html[data-signature-theme="systems"] .sv-top {
+  background:
+    linear-gradient(110deg,#031018 35%,transparent),
+    repeating-linear-gradient(
+      0deg,transparent 0 39px,
+      rgba(74,199,221,.07) 39px 40px
+    ),
+    radial-gradient(
+      ellipse at 90% 30%,#103a49,transparent 65%
+    );
+}
+html[data-signature-theme="web"] .sv-top {
+  background:
+    linear-gradient(100deg,#031018 30%,transparent),
+    linear-gradient(
+      135deg,transparent 60%,
+      rgba(189,165,120,.10) 60% 61%,
+      transparent 61%
+    ),
+    radial-gradient(
+      ellipse at 85% 40%,#143644,transparent 60%
+    );
+}
+html[data-signature-theme="automation"] .sv-top {
+  background:
+    linear-gradient(100deg,#031018 30%,transparent),
+    repeating-linear-gradient(
+      90deg,transparent 0 69px,
+      rgba(67,205,224,.09) 69px 70px
+    ),
+    radial-gradient(
+      ellipse at 90% 50%,#104351,transparent 60%
+    );
+}
+html[data-signature-theme="search"] .sv-top {
+  background:
+    linear-gradient(100deg,#031018 35%,transparent),
+    repeating-linear-gradient(
+      135deg,transparent 0 55px,
+      rgba(88,207,230,.08) 55px 56px
+    ),
+    radial-gradient(
+      ellipse at 90% 25%,#123b4c,transparent 65%
+    );
+}
+html[data-signature-theme="identity"] .sv-top {
+  background:
+    linear-gradient(100deg,#031018 35%,transparent),
+    radial-gradient(
+      ellipse at 90% 50%,
+      rgba(189,165,120,.15),transparent 65%
+    );
+}
+html[data-signature-theme] .sv-card {
+  border-color: var(--v4-line);
+  background: linear-gradient(145deg,#0b222d,#06141d);
+  box-shadow: 0 14px 34px rgba(0,0,0,.15);
+}
+html[data-signature-theme] .sv-card small {
+  color: var(--v4-gold);
+  letter-spacing: .12em;
+}
+html[data-signature-theme="portfolio"] .pf-image {
+  display: block;
+  border: 1px solid var(--v4-line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #06141d;
+}
+html[data-signature-theme="portfolio"] .pf-copy {
+  padding-block: 1.4rem;
+}
+html[data-signature-theme="portfolio"] .pf-note {
+  border-left: 2px solid var(--v4-gold);
+  padding-left: 1rem;
+}
+html[data-signature-theme="editorial"] .ed-card {
+  border-color: var(--v4-line);
+  background: linear-gradient(145deg,#0a202b,#06141d);
+}
+html[data-signature-theme="editorial"] .ed-card .ed-tag {
+  color: var(--v4-gold);
+}
+html[data-signature-theme="editorial"] .ed-index-hero {
+  background: radial-gradient(
+    ellipse at 85% 30%,#123746,transparent 65%
+  );
+}
+@media (max-width:720px) {
+  html[data-signature-theme] .sv-top {
+    padding-block: 2.4rem;
+  }
+}
