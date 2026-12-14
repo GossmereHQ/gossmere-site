@@ -1,0 +1,8 @@
+/* Gossmere: approved Europe/Italy overlay, Italian homepage only.
+   This overlays the existing photography. Same 1672x941 dimensions and background
+   positioning keep the portrait, charts and mobile framing unchanged. */
+html:lang(it) .hero .hero-art {
+  background-image:
+    url('/assets/signature-globe-europe-overlay.webp'),
+    url('/assets/signature-hero-approved.webp');
+}
