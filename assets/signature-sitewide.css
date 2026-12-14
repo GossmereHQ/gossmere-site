@@ -369,5 +369,29 @@ html.sig-sitewide[data-signature-theme="portfolio"] .pf-image img{transition:tra
 @media(max-width:390px){html.sig-sitewide .sv-top.v5-hero .v5-copy h1{font-size:clamp(1.95rem,9vw,2.35rem)}html.sig-sitewide .v5-art>img{border-radius:12px}}
 @media(prefers-reduced-motion:reduce){html.sig-sitewide[data-signature-theme="portfolio"] .pf-image img{transition:none}}
 
-/* Signature V5.1 — dark logo background blends into the identity illustration. */
-html.sig-sitewide .v5-identity-art .v5-brand-halo img {mix-blend-mode:screen;}
+
+
+/* Signature V5.4: About text-only until the approved cinematic 3D emblem asset is available.
+   Remove every boxed, downscaled or invented logo. No reserved visual column. */
+html.sig-sitewide[data-signature-theme="identity"] .sv-top.v5-about-text {
+  display:block;
+  width:100%;
+  max-width:1100px;
+  min-height:0;
+  padding:clamp(2rem,4vw,4rem) 0;
+  background:transparent;
+}
+html.sig-sitewide[data-signature-theme="identity"] .sv-top.v5-about-text .v5-copy {
+  max-width:860px;
+  margin-inline:auto;
+}
+html.sig-sitewide[data-signature-theme="identity"] .sv-top.v5-about-text .v5-copy h1 {
+  max-width:100%;
+  font-size:clamp(2.6rem,6vw,5.1rem);
+}
+html.sig-sitewide[data-signature-theme="identity"] .sv-top.v5-about-text .v5-copy>p:not(.section-label) {
+  max-width:74ch;
+}
+html.sig-sitewide[data-signature-theme="identity"] .sv-top.v5-about-text::before {
+  content:none!important;
+}
