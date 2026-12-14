@@ -135,3 +135,99 @@ html.sig-sitewide .sig-globe video.is-playing {opacity:1;}
  html.sig-sitewide .sig-globe video {display:none;}
 }
 @media(prefers-reduced-motion:reduce) {html.sig-sitewide .sig-globe video {display:none;}}
+
+
+/* Signature internal composition V3 */
+html.sig-sitewide .sv-top:not(:has(>.sig-globe))::before {
+    content: none;
+}
+
+html.sig-sitewide .sv-top:not(:has(>.sig-globe)) {
+    padding-right: 0;
+    border-bottom: 1px solid rgba(91,167,180,.30);
+}
+
+html.sig-sitewide .sv-top:not(:has(>.sig-globe)) h1 {
+    max-width: 24ch;
+    text-wrap: balance;
+}
+
+html.sig-sitewide .sv-top:not(:has(>.sig-globe))
+    > p:not(.section-label) {
+    max-width: 72ch;
+}
+
+html.sig-sitewide .article-layout {
+    max-width: 980px;
+}
+
+html.sig-sitewide .article-layout .sv-top {
+    padding-block: clamp(2rem,4vw,3.8rem) 2rem;
+}
+
+html.sig-sitewide .article-layout .sv-section {
+    max-width: 850px;
+    margin-inline: auto;
+}
+
+html.sig-sitewide .article-layout
+    :is(.sv-top,.sv-section) > p:not(.section-label) {
+    max-width: 72ch;
+}
+
+html.sig-sitewide .sv-top .section-label {
+    letter-spacing: .13em;
+}
+
+
+/* Signature compact header V3 */
+@media (max-width: 720px) {
+  html.sig-sitewide .site-header.single-header {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+    min-height: 72px;
+    gap: 6px;
+    padding: 8px 10px;
+  }
+  html.sig-sitewide .site-header.single-header .brand-lockup {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    gap: 6px;
+  }
+  html.sig-sitewide .site-header.single-header .header-controls {
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
+    margin-left: auto;
+    gap: 4px;
+  }
+  html.sig-sitewide .site-header.single-header .main-nav {
+    display: none;
+  }
+}
+@media (max-width: 365px) {
+  html.sig-sitewide .site-header.single-header {
+    padding-inline: 8px;
+    gap: 4px;
+  }
+  html.sig-sitewide .site-header.single-header .brand-symbol {
+    width: 30px;
+    height: 30px;
+  }
+  html.sig-sitewide .site-header.single-header .brand-lockup {
+    gap: 4px;
+    letter-spacing: .015em;
+  }
+  html.sig-sitewide .site-header.single-header .brand-lockup span {
+    font-size: 16.32px;
+    white-space: nowrap;
+  }
+  html.sig-sitewide .site-header.single-header .language-select {
+    width: 96px;
+    max-width: 96px;
+    min-width: 0;
+  }
+}
