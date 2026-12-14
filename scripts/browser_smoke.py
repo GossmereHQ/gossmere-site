@@ -50,12 +50,12 @@ def run():
                         shot_dir.mkdir(exist_ok=True)
                         page.screenshot(path=str(shot_dir / (device + ("-home" if route == "/" else "-services" if route == "/servizi/" else "-identity") + ".png")), full_page=True)
                     if device.startswith("mobile"):
-                        font_px = page.locator(".site-header.single-header .brand-lockup span").evaluate(
+                        font_px = page.locator(".site-header.single-header .brand-lockup span, .topbar .brand span").first.evaluate(
                             "(el) => parseFloat(getComputedStyle(el).fontSize)")
                         minimum = 16.0 if device == "mobile-small" else 18.5
                         if font_px < minimum:
                             problems.append(f"{device} {route}: wordmark font only {font_px:.2f}px")
-                    header = page.locator(".site-header.single-header")
+                    header = page.locator(".site-header.single-header, .topbar").first
                     if header.count():
                         rect = header.bounding_box()
                         if rect and rect["height"] > (76 if device.startswith("mobile") else 92):
@@ -73,12 +73,12 @@ def run():
                         problems.append(f"{device} {route}: horizontal overflow {overflow}px")
                         offenders = page.evaluate("""() => [...document.querySelectorAll('body *')].filter(el => el.getBoundingClientRect().right > innerWidth + 2).slice(0, 5).map(el => el.tagName + '.' + el.className + ':' + el.textContent.trim().slice(0, 40))""")
                         print(f"OVERFLOW DETAIL {device} {route}: {offenders}")
-                    if not page.locator(".brand-lockup").count():
+                    if not page.locator(".brand-lockup, .topbar .brand").count():
                         problems.append(f"{device} {route}: missing brand")
                     if route in ("/", "/en/", "/fr.html", "/de.html", "/es.html", "/pt.html"):
-                        if not page.locator(".hero-feature").count():
+                        if not page.locator(".hero-art" if route == "/" else ".hero-feature").first.is_visible():
                             problems.append(f"{device} {route}: hero showcase missing")
-                        if not page.locator(".language-select").count():
+                        if not page.locator("select#language" if route == "/" else "select.language-select").first.is_visible():
                             problems.append(f"{device} {route}: missing language selector")
                     elif route == "/chi-siamo/":
                         if not page.locator(".identity-page").count():
