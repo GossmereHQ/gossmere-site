@@ -21,20 +21,6 @@
 .identity-page .identity-links{display:flex;gap:1rem;flex-wrap:wrap}
 .identity-page .identity-links a{color:#bceef9;text-decoration:underline;text-underline-offset:.2em}
 @media(max-width:720px){.identity-page .sv-top{padding:1.2rem 0 2.1rem}.identity-page .sv-top h1{font-size:clamp(1.95rem,7.4vw,2.65rem)}.identity-page .identity-list{grid-template-columns:1fr}}
-
-/* About-only cinematic coin: composited CSS transform, no bitmap video or card. */
-.identity-page .sv-top{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(250px,.8fr);column-gap:clamp(1rem,3vw,3rem);align-items:center}
-.identity-page .sv-top .identity-copy{min-width:0}
-.identity-page .identity-coin-scene{position:relative;min-width:0;min-height:360px;display:grid;place-items:center;perspective:1100px;isolation:isolate;overflow:hidden;border-radius:50%}
-.identity-page .identity-coin-scene::before{content:"";position:absolute;inset:12% 0;pointer-events:none;background:radial-gradient(ellipse at center,rgba(0,151,213,.12),rgba(0,48,73,.045) 40%,transparent 72%);filter:blur(18px)}
-.identity-page .identity-coin{position:relative;width:min(100%,310px);aspect-ratio:1;transform-style:preserve-3d;will-change:transform;animation:gossmere-coin-spin 12s linear infinite}
-.identity-page .identity-coin-face{position:absolute;inset:0;display:grid;place-items:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:50%;background:radial-gradient(circle at 42% 34%,#103441 0%,#071924 49%,#02090f 76%);border:8px ridge #147dac;box-shadow:inset 0 0 0 3px #39c7f5,inset 0 0 30px #030e16,0 0 28px rgba(0,186,255,.3);overflow:hidden}
-.identity-page .identity-coin-face img{width:93%;height:93%;object-fit:contain;filter:drop-shadow(0 0 9px rgba(37,192,255,.52))}
-.identity-page .identity-coin-face--back{transform:rotateY(180deg)}
-.identity-page .identity-coin-rim{position:absolute;inset:3%;border:12px solid #0e668c;border-left-color:#40c9f8;border-right-color:#052539;border-radius:50%;transform:translateZ(-8px);box-shadow:0 0 18px rgba(30,178,235,.3)}
-@keyframes gossmere-coin-spin{from{transform:rotateY(0deg)}to{transform:rotateY(360deg)}}
-@media(max-width:850px){.identity-page .sv-top{grid-template-columns:1fr}.identity-page .identity-coin-scene{min-height:300px;margin-top:1rem}.identity-page .identity-coin{width:min(70vw,260px)}}
-@media(prefers-reduced-motion:reduce){.identity-page .identity-coin{animation:none;transform:rotateY(-18deg)}}
 </style>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Gossmere">
@@ -53,15 +39,12 @@
 </header>
 <main class="sv-wrap identity-page">
 <section class="sv-top">
-<div class="identity-copy">
 <p class="section-label">GOSSMERE / IDENTITÀ AZIENDALE</p>
 <h1>Chi è Gossmere</h1>
 <p>Gossmere è una realtà dedicata alla progettazione e allo sviluppo di soluzioni digitali per aziende e organizzazioni. Il sito ufficiale è <a class="text-link" href="https://gossmere.com/">gossmere.com</a>.</p>
 <p>Le attività presentate comprendono sviluppo di siti web aziendali, analisi SEO e visibilità nella ricerca, automazione di processi e integrazione tra strumenti digitali.</p>
 <p>Gossmere valuta progetti con aziende e professionisti in Italia e all’estero, anche da remoto. La base operativa è in Calabria, nell’area di Sangineto e Belvedere Marittimo (provincia di Cosenza).</p>
 <div class="sv-links"><a href="/servizi/">Scopri i servizi</a><a href="/servizi/#contact">Contatta Gossmere</a></div>
-</div>
-<div class="identity-coin-scene" role="img" aria-label="Logo Gossmere tridimensionale in rotazione continua"><div class="identity-coin" aria-hidden="true"><div class="identity-coin-rim"></div><div class="identity-coin-face identity-coin-face--front"><img src="/assets/gossmere-favicon-v2.svg" alt="" width="280" height="280"></div><div class="identity-coin-face identity-coin-face--back"><img src="/assets/gossmere-favicon-v2.svg" alt="" width="280" height="280"></div></div></div>
 </section>
 <section class="sv-section" id="attivita">
 <p class="section-label">01 / COSA FACCIAMO</p>
